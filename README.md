@@ -28,7 +28,7 @@ AI 기능(LLM, RAG)을 실제 서비스로 설계하고 배포하는 백엔드 �
 ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
 <br /><br />
 
-☁️ Cloud & Infra<br /><br />
+☁️ Cloud & Infra (팀 프로젝트에서 CI/CD 구성, 입문 수준)<br /><br />
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
@@ -102,7 +102,7 @@ Test: <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&l
 **핵심 구현**
 - BERT(KLUE) 유형 분류 → ChromaDB RAG → LLM 판정(Pydantic 검증 + 형식 오류 시 자동 재시도) 파이프라인 구현. 분류 확신도가 낮으면 후보 유형을 함께 검색해 LLM이 최종 판단하도록 설계
 - 평가 체계: 학습과 분리한 평가셋 4종(hold-out test, 어려운 문자, 최종 검증용 고정셋, 인젝션)을 만들고, 사전에 합격 기준을 문서로 고정한 뒤 6개 구성(LLM 단독 / BERT 단독 / BERT+LLM / +RAG 등)을 같은 코드 경로에서 비교. 정확도뿐 아니라 "사기를 안전으로 판정한 건수", 비용, 지연, 재시도율, 가이드 환각을 측정
-- 결과: 서비스 기본 구성에서 사기 96건 중 "안전" 판정 0건, 정상 26건 중 "위험" 판정 0건. 정상 문자 경고는 LLM 단독 8건 → 3건 (표본이 작아 방향만 확인)
+- 결과: 서비스 구성(BERT+RAG+LLM)에서 사기 96건 중 "안전" 판정 1건 (인젝션 방어를 더한 구성은 0건). 정상 문자 경고는 LLM 단독 8건 → 3건 (표본이 작아 방향만 확인)
 - 측정으로 바로잡은 것: 요청당 LLM이 2번 호출되던 결함(재시도율 100%)을 계측으로 발견해 프롬프트를 고침 (최종 측정 8.7%, 합격선 5%에는 미달). "BERT 확신도가 높으면 LLM을 생략해 비용 절감"하려던 설계는 사기 놓침 위험이 확인돼 기본값에서 끔 (비용 절감 주장은 지지되지 않음)
 - 프롬프트 인젝션 방어: 문자 속 명령이 방어 없는 구성의 판정을 뒤집는 것을 측정으로 확인(개발용 12건 중 5건). 코드(정규식)·프롬프트 방어를 구현해 비교하고, 서비스 기본은 코드 방어 + 화면 경고. 따로 쓴 새 표현 8건은 정규식이 하나도 탐지하지 못해 한계로 기록
 - 데이터 보강 재학습: 평가셋과의 중복(완전·유사)을 자동 차단한 뒤 학습 데이터를 보강하고, 사전 채택 규칙으로 재학습 모델 채택 여부 결정
@@ -167,4 +167,3 @@ BE: <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&lo
 DB: <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
 <br>
 Infra/CI-CD: <img src="https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white"> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"> <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white"> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"> <img src="https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white">
-
