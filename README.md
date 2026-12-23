@@ -143,6 +143,7 @@ FE: <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo
 <br>
 AI/RAG: <img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white"> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white"> <img src="https://img.shields.io/badge/ChromaDB-FF6F00?style=for-the-badge&logoColor=white">
 
+
 <hr>
 
 ### 아이 성장 일기 AI
